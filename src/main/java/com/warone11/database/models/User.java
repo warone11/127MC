@@ -113,6 +113,5 @@ public class User implements IDataBaseEntity{
     public String SQLEqualsQuery() {
         return " uuid="+this.uuid;
     }
-    public boolean isAdmin(){
-    }
+    
 }
