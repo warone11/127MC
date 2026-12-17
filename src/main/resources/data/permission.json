@@ -1,0 +1,65 @@
+{
+    "startServer": {
+        "requiresAny":["can_start"]
+    },
+    "modifyState": {
+        "requiresAny":["can_modify_state"]
+    },
+    "createServer": {
+        "globalAdministratorAction":true
+    },
+    "deleteServer": {
+        "serverAdministratorAction":true
+    },
+    "changeSpecificServerConfig": {
+        "requiresAny":["can_modify"]
+    },
+    "changeGeneralServerConfig":{
+        "serverAdministratorAction":true
+    },
+    "changeGlobalConfig":{
+        "globalAdministratorAction":true
+    },
+    "changeServerRoles":{
+        "serverAdministratorAction":true
+    },
+    "changeGlobalRoles":{
+        "globalAdministratorAction":true
+    },
+    "modifyRoles":{
+        "globalAdministratorAction":true
+    },
+    "modifyUsers":{
+        "globalAdministratorAction":true
+    },
+    "addFile":{
+        "requiresAll":["can_access_files","can_modify"]
+    },
+    "modifyFile":{
+        "requiresAll":["can_access_files","can_modify"]
+    },
+    "deleteFile":{
+        "requiresAll":["can_access_files","can_modify"]
+    },
+    "viewFile":{
+        "requiresAny":["can_access_files"]
+    },
+    "viewConsole":{
+        "requiresAny":["can_see_console"]
+    },
+    "useConsole":{
+        "requiresAny":["can_use_console"]
+    },
+    "viewHistory":{
+        "requiresAny":["can_see_history"]
+    }
+    
+
+
+    
+    
+    
+
+
+    
+}

@@ -3,8 +3,6 @@ package com.warone11.auth.service;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -52,12 +50,14 @@ public class PermisionService {
             // if the user has all the required permissions for the action return true
             return 
                 serverRole.hasAllPermissions(protectedAction.requiresAll) || 
-                serverRole.hasAnyPermissions(protectedAction.requiresAny);
+                serverRole.hasAnyPermissions(protectedAction.requiresAny) ||
+                (protectedAction.requiresAny.isEmpty() && protectedAction.requiresAll.isEmpty());
         }
         // if the user has all the required permissions for the action return true
         return 
                 globalRole.hasAllPermissions(protectedAction.requiresAll) || 
-                globalRole.hasAnyPermissions(protectedAction.requiresAny);
+                globalRole.hasAnyPermissions(protectedAction.requiresAny) ||
+                (protectedAction.requiresAny.isEmpty() && protectedAction.requiresAll.isEmpty());
         
     }
     public boolean isAllowed(String action, Role role){

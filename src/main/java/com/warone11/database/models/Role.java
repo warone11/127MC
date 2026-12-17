@@ -107,7 +107,7 @@ public class Role implements IDataBaseEntity{
         this.permissions.remove(p);
     }
     public boolean hasAllPermissions(Set<Permission> permissions){
-        if(permissions.isEmpty()) return true;
+        if(permissions.isEmpty()) return false;
         return this.permissions.containsAll(permissions);
     }
     public boolean hasAnyPermissions(Set<Permission> permissions){
