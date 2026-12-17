@@ -14,4 +14,6 @@ public class ProtectedAction {
     public Set<Permission> requiresAll=new HashSet<>();
     /** The user requires one of these permissions*/
     public Set<Permission> requiresAny=new HashSet<>();
+    public boolean globalAdministratorAction;
+    public boolean serverAdministratorAction;
 }

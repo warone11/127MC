@@ -106,6 +106,18 @@ public class Role implements IDataBaseEntity{
     public void removePermission(Permission p){
         this.permissions.remove(p);
     }
+    public boolean hasAllPermissions(Set<Permission> permissions){
+        if(permissions.isEmpty()) return true;
+        return this.permissions.containsAll(permissions);
+    }
+    public boolean hasAnyPermissions(Set<Permission> permissions){
+        for (Permission permission : permissions) {
+            if(hasPermission(permission)){
+                return true;
+            }
+        }
+        return false;
+    }
 
     @Override
     public IDataBaseEntity create(ResultSet rs) throws SQLException {

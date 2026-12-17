@@ -1,5 +1,7 @@
 package com.warone11.database;
 
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
@@ -43,7 +45,8 @@ public class DatabaseManager {
     private static void Initialize(){
         String baseDatabase=null;
         try {
-            baseDatabase = Files.readString(Path.of("src/main/resources/database/baseSchema.sql"));
+            InputStream inputStream = DatabaseManager.class.getResourceAsStream("/database/baseSchema.sql");
+            baseDatabase = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
             
 
         } catch (Exception e) {
