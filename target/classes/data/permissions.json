@@ -3,7 +3,7 @@
         "requiresAny":["can_start"]
     },
     "modifyState": {
-        "requiresAny":["can_modify_state"]
+        "requiresAny":["can_control_state"]
     },
     "createServer": {
         "globalAdministratorAction":true
@@ -52,14 +52,5 @@
     },
     "viewHistory":{
         "requiresAny":["can_see_history"]
-    }
-    
-
-
-    
-    
-    
-
-
-    
+    }    
 }

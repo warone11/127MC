@@ -1,6 +1,5 @@
 package com.warone11.auth.service;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -12,21 +11,24 @@ import com.warone11.auth.permissions.ProtectedAction;
 import com.warone11.database.models.Role;
 import com.warone11.database.models.Role.Permission;
 
-public class PermisionService {
+public class PermissionService {
     private final Map<String, ProtectedAction> protectedActions;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public PermisionService(){
+    public PermissionService(){
         
-        try{
-            InputStream inputStream = getClass().getResourceAsStream("/data/permisions.json");
-            if(inputStream == null) throw new RuntimeException("Could not read permisions.json");
-
-            String json =new String(inputStream.readAllBytes(),StandardCharsets.UTF_8);
+        try (InputStream inputStream = getClass().getResourceAsStream("/data/permissions.json")) {
+            if (inputStream == null) {
+                throw new RuntimeException("Could not find data/permissions.json in resources");
+            }
+            
+            // Read all bytes and convert to String using UTF-8
+            String json = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
             protectedActions = mapper.readValue(json,  new TypeReference<HashMap<String, ProtectedAction>>() {});
-        }catch(IOException e){
-            throw new RuntimeException("Could not read permisions.json"+e);
+        } catch (Exception e) {
+            throw new RuntimeException("An error occurred while reading permissions.json", e);
         }
+
         
     }
     public boolean isAllowed(String action, Role globalRole, Role serverRole){
@@ -62,5 +64,8 @@ public class PermisionService {
     }
     public boolean isAllowed(String action, Role role){
         return isAllowed(action,role,null);
+    }
+    public Map<String, ProtectedAction> getProtectedActions(){
+        return new HashMap<>(protectedActions);
     }
 }
